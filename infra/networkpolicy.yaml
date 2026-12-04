@@ -1,0 +1,32 @@
+# Default-deny for the whole namespace: ingress only from the main-gw (NGF)
+# data plane, egress only DNS. Kubelet probes come from the node and are not
+# affected by kube-router policies.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: berkbal-isolation
+  namespace: berkbal
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: default
+          podSelector:
+            matchLabels:
+              gateway.networking.k8s.io/gateway-name: main-gw
+      ports:
+        - {protocol: TCP, port: 80}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
