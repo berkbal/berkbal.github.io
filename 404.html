@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>404 · Berk Bal</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0b0d0c">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <style>
+        @font-face {
+            font-family: "JetBrains Mono";
+            src: url("/assets/fonts/jetbrains-mono-latin-wght.woff2") format("woff2");
+            font-weight: 100 800;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root { color-scheme: dark; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 3vw, 32px);
+            background: #0b0d0c;
+            color: #e4e9e5;
+            font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .win {
+            width: min(720px, 100%);
+            background: #121513;
+            border-radius: 12px;
+            box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 4px rgb(3 6 4 / 0.4), 0 24px 64px -12px rgb(3 6 4 / 0.75);
+            overflow: hidden;
+        }
+        .win-bar {
+            padding: 10px 16px;
+            background: #1a1e1b;
+            border-bottom: 1px solid rgb(255 255 255 / 0.07);
+            color: #8e9a92;
+            font-size: 13px;
+            text-align: center;
+        }
+        .term { padding: 18px 20px 22px; overflow-wrap: anywhere; }
+        .term p { margin: 0; }
+        .user { color: #8ae234; font-weight: 700; }
+        .path { color: #729fcf; font-weight: 700; }
+        .err { color: #8e9a92; }
+        .cat { display: block; width: 100%; height: auto; margin: 14px 0; border-radius: 10px; }
+        a { color: #86df9f; text-decoration: underline; text-underline-offset: 3px; }
+        a:hover, a:focus-visible { text-decoration-thickness: 2px; }
+    </style>
+</head>
+<body>
+    <main class="win" aria-label="Terminal, root@berkbal.com">
+        <div class="win-bar">root@berkbal.com</div>
+        <div class="term">
+            <p><span class="user">root@berkbal.com</span>:<span class="path">~</span># cat <span id="req">this-page</span></p>
+            <p class="err">cat: <span id="req2">this-page</span>: No such file or directory</p>
+            <img class="cat" src="https://http.cat/404.jpg" alt="404 Not Found" width="750" height="600" referrerpolicy="no-referrer">
+            <p><span class="user">root@berkbal.com</span>:<span class="path">~</span># <a href="/">cd ~</a></p>
+        </div>
+    </main>
+    <script>
+        var p = location.pathname.slice(0, 80);
+        document.getElementById("req").textContent = p;
+        document.getElementById("req2").textContent = p;
+    </script>
+</body>
+</html>
