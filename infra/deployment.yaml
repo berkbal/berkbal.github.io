@@ -20,7 +20,7 @@ spec:
         - name: berkbal-github-io
           # Etiketi CI her master build'inde commit sha'si ile gunceller (sed).
           # Elle degistirme; Argo bu satirin degismesini gorup deploy eder.
-          image: ghcr.io/berkbal/berkbal.github.io:3dffa74e3b23c68f4063fab59a4b7de61255e98f
+          image: ghcr.io/berkbal/berkbal.github.io:e6ff792f081fbf8678cbd84127a43bf109d997eb
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
