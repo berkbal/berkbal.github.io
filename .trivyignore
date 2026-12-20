@@ -1,0 +1,10 @@
+# Bilinen yapilandirma bulgulari: kapatmak manifest/port degisikligi istiyor
+# (nginx-unprivileged'e gecis: 8080 + kullanici 101 + securityContext).
+# Gecis yapilinca bu satirlari sil; CVE'ler burada YOK, onlar her zaman kirmizi.
+
+# Dockerfile'da USER yok (nginx ana sureci root, isciler nginx kullanicisi)
+DS-0002
+# readOnlyRootFilesystem yok (nginx /var/cache/nginx ve /run'a yaziyor)
+KSV-0014
+# Pod/konteyner varsayilan securityContext kullaniyor
+KSV-0118
