@@ -54,8 +54,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # Dockerfile ve infra/*.yaml (k8s) yapilandirmasi da taranir.
-      # Bilinen bulgular ve nedenleri: .trivyignore
+      # Dockerfile ve infra/*.yaml (k8s) yapilandirmasi da taranir; susturulan bulgu yok.
       - name: Bagimlilik ve yapilandirma taramasi
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
@@ -65,7 +64,6 @@ jobs:
           scanners: vuln,misconfig
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          trivyignores: .trivyignore
           exit-code: "1"
 
   image:
