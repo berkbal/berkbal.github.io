@@ -24,8 +24,6 @@ env:
   IMAGE: ghcr.io/berkbal/berkbal.github.io
 
 jobs:
-  # gitleaks + Trivy dosya/yapilandirma taramasi; kirmiziysa imaj basilmaz.
-  # Imajin kendisi asagida, basilmadan once taranir (basilan = taranan).
   security:
     uses: ./.github/workflows/security.yml
     permissions:
@@ -38,7 +36,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # persist-credentials acik kalmali: son adim deployment.yaml'i push'luyor
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -50,7 +47,6 @@ jobs:
             -t "$IMAGE:latest" \
             -t "$IMAGE:${{ github.sha }}" .
 
-      # HIGH/CRITICAL (duzeltmesi cikmis) acik varsa imaj basilmaz
       - name: Scan image (Trivy)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:

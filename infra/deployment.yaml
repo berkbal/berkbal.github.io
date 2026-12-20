@@ -8,7 +8,6 @@ metadata:
 spec:
   # replicas yok: sayiyi infra/hpa.yaml yonetir (Argo ile cakismasin).
   revisionHistoryLimit: 3
-  # Kapasite dusmeden yuvarla: once yeni pod hazir olur, sonra eskisi gider.
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -22,7 +21,6 @@ spec:
       labels:
         app: berkbal-static
     spec:
-      # Pod Kubernetes API'sine hic konusmuyor
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -36,8 +34,6 @@ spec:
           # Elle degistirme; Argo bu satirin degismesini gorup deploy eder.
           image: ghcr.io/berkbal/berkbal.github.io:a760d3fc58ce36a93083fab91fe134c4d5014a95
           imagePullPolicy: IfNotPresent
-          # Root'suz nginx: 80 yerine 8080. Service targetPort'u ADLA (http)
-          # verdigi icin gecis sirasinda eski pod'lar 80'e, yeniler 8080'e gider.
           ports:
             - name: http
               containerPort: 8080
@@ -69,7 +65,6 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: [ALL]
-          # Yazilabilir tek yer: pid ve nginx gecici dizinleri (infra/nginx/nginx.conf)
           volumeMounts:
             - name: tmp
               mountPath: /tmp

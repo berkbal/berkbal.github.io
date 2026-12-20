@@ -1,8 +1,3 @@
-# Guvenlik taramasi: gitleaks + Trivy (bagimlilik/yapilandirma) + Trivy imaj.
-# master'da ayrica tetiklenmez: docker-build.yml bunu cagirir ve imaji ancak
-# bu tarama yesilse basar (iki kez calismasin diye push tetikleyicisi yok).
-# Ornek: slowedreverb-com-tr/ci-templates security.yml (o depo baska sahipte,
-# buradan cagrilamaz; ayni surumler ve SHA'lar kullanildi).
 name: Security
 
 on:
@@ -31,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # butun gecmis taranir
+          fetch-depth: 0
           persist-credentials: false
 
       - name: gitleaks kur
@@ -42,7 +37,6 @@ jobs:
           tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
 
       - name: Tara
-        # --redact: bulunan sirrin degeri loga yazilmaz
         run: /tmp/gitleaks git --redact --no-banner --exit-code 1 .
 
   trivy-fs:
@@ -54,7 +48,6 @@ jobs:
         with:
           persist-credentials: false
 
-      # Dockerfile ve infra/*.yaml (k8s) yapilandirmasi da taranir; susturulan bulgu yok.
       - name: Bagimlilik ve yapilandirma taramasi
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
